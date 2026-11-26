@@ -108,6 +108,15 @@
   background-color: var(--cor-branco);
 }
 
+/* Aviso institucional sempre visível no painel (§7.5). */
+.layout-admin__nota {
+  padding-top: var(--espaco-medio);
+  margin-top: var(--espaco-grande);
+  font-size: 0.875rem;
+  color: var(--cor-texto-suave);
+  border-top: 1px solid var(--cor-borda);
+}
+
 /* Celular: menu em botão, empilhado */
 @media (max-width: 47.99rem) {
   .layout-admin {

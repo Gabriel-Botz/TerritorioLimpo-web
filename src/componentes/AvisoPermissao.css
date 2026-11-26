@@ -1,0 +1,9 @@
+/* Aviso de permissão (403) com botão Sair. */
+
+.aviso-permissao__detalhe {
+  display: block;
+}
+
+.aviso-permissao__acoes {
+  margin-top: var(--espaco-pequeno);
+}

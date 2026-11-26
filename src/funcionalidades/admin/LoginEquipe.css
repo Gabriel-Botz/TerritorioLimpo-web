@@ -1,0 +1,75 @@
+/* Login da equipe (Fase 3): cartão centralizado. */
+
+.login-equipe {
+  display: flex;
+  justify-content: center;
+}
+
+.login-equipe__cartao {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-medio);
+  width: 100%;
+  max-width: 26rem;
+  padding: var(--espaco-grande);
+  background-color: var(--cor-branco);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-cartao);
+  box-shadow: var(--sombra-cartao);
+}
+
+.login-equipe__logo {
+  width: 7rem;
+  height: auto;
+  align-self: center;
+}
+
+.login-equipe__titulo {
+  margin: 0;
+  text-align: center;
+  font-size: 1.5rem;
+}
+
+.login-equipe__form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-medio);
+}
+
+/* Campo de senha com botão de mostrar/ocultar ao lado. */
+.login-equipe__senha {
+  display: flex;
+  align-items: stretch;
+}
+
+.login-equipe__senha input {
+  flex: 1;
+  min-width: 0;
+  border-radius: var(--raio-botao) 0 0 var(--raio-botao);
+}
+
+.login-equipe__senha-botao {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.5rem 0.75rem;
+  font-weight: 600;
+  font-size: 0.875rem;
+  color: var(--cor-marinho);
+  background-color: var(--cor-fundo-claro);
+  border: 1px solid var(--cor-borda-campo);
+  border-left: none;
+  border-radius: 0 var(--raio-botao) var(--raio-botao) 0;
+  cursor: pointer;
+}
+
+.login-equipe__senha-botao:hover {
+  background-color: var(--cor-branco);
+}
+
+.login-equipe__apoio {
+  margin: 0;
+  text-align: center;
+  font-size: 0.875rem;
+  color: var(--cor-texto-suave);
+}

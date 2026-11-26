@@ -3,6 +3,7 @@ import { NavLink, Outlet, useNavigate } from 'react-router'
 import { LayoutDashboard, List, LogOut, Menu, Plus, X } from 'lucide-react'
 import { useSessao } from '../autenticacao/useSessao'
 import logoProjeto from '../assets/logo-projeto.png'
+import { instituicao } from '../util/instituicao'
 import { Botao } from './Botao'
 import './LayoutAdmin.css'
 
@@ -103,6 +104,7 @@ export function LayoutAdmin() {
 
           <main id="conteudo" className="layout-admin__conteudo">
             <Outlet />
+            <p className="layout-admin__nota">{instituicao.avisoEncaminhamento}</p>
           </main>
         </div>
       </div>
