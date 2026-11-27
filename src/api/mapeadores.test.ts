@@ -7,6 +7,7 @@ import {
   paraNotaInterna,
   paraOcorrencia,
   paraPagina,
+  paraQueryFiltro,
   paraRequestFiltro,
   paraRequestRegistro,
   paraResumoOcorrencia,
@@ -295,5 +296,43 @@ describe('conversores de envio', () => {
       page: 2,
       size: 20,
     })
+  })
+})
+
+describe('paraQueryFiltro', () => {
+  it('usa os nomes exatos da query string do contrato', () => {
+    const query = paraQueryFiltro(
+      paraRequestFiltro({
+        situacao: 'EM_ANALISE',
+        tipo: 'ENTULHO',
+        prioridade: 'ALTA',
+        comCoordenadas: true,
+        de: '2026-11-01',
+        ate: '2026-11-30',
+        busca: 'escola',
+        pagina: 2,
+        tamanho: 20,
+      }),
+    )
+    const params = new URLSearchParams(query)
+    expect(params.get('status')).toBe('EM_ANALISE')
+    expect(params.get('type')).toBe('ENTULHO')
+    expect(params.get('prioridade')).toBe('ALTA')
+    expect(params.get('hasCoordinates')).toBe('true')
+    expect(params.get('from')).toBe('2026-11-01')
+    expect(params.get('to')).toBe('2026-11-30')
+    expect(params.get('q')).toBe('escola')
+    expect(params.get('page')).toBe('2')
+    expect(params.get('size')).toBe('20')
+  })
+
+  it('preserva hasCoordinates=false e omite campos vazios', () => {
+    const somenteFalso = new URLSearchParams(
+      paraQueryFiltro(paraRequestFiltro({ comCoordenadas: false })),
+    )
+    expect(somenteFalso.get('hasCoordinates')).toBe('false')
+    expect(somenteFalso.has('status')).toBe(false)
+
+    expect(paraQueryFiltro(paraRequestFiltro({}))).toBe('')
   })
 })
