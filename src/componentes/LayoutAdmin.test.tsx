@@ -1,7 +1,18 @@
-import { render, screen, within } from '@testing-library/react'
+import { render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { MemoryRouter, Route, Routes, useLocation } from 'react-router'
-import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { http, HttpResponse } from 'msw'
+import { setupServer } from 'msw/node'
+import {
+  afterAll,
+  afterEach,
+  beforeAll,
+  beforeEach,
+  describe,
+  expect,
+  it,
+  vi,
+} from 'vitest'
 import { axe } from 'vitest-axe'
 import { Contexto, type ValorContextoSessao } from '../autenticacao/contexto'
 import { instituicao } from '../util/instituicao'
@@ -10,7 +21,11 @@ import { LayoutAdmin } from './LayoutAdmin'
 /*
  * Fase 3 — Layout do painel (§7.5): menu lateral, cabeçalho com Equipe e
  * Sair, menu móvel acessível, nota da CONDEP e saída da sessão.
+ * Fase 4 — item "Exportar planilha" do menu (§7.5/§7.7).
  */
+
+const servidor = setupServer()
+const downloads: string[] = []
 
 const sair = vi.fn()
 
@@ -46,9 +61,48 @@ function renderizar() {
   )
 }
 
+beforeAll(() => {
+  servidor.listen()
+  Object.defineProperty(URL, 'createObjectURL', {
+    configurable: true,
+    writable: true,
+    value: vi.fn(() => 'blob:falso'),
+  })
+  Object.defineProperty(URL, 'revokeObjectURL', {
+    configurable: true,
+    writable: true,
+    value: vi.fn(),
+  })
+  vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(function (
+    this: HTMLAnchorElement,
+  ) {
+    downloads.push(this.download)
+  })
+})
+
+afterAll(() => {
+  servidor.close()
+  vi.restoreAllMocks()
+})
+
+afterEach(() => {
+  servidor.resetHandlers()
+})
+
 beforeEach(() => {
   document.documentElement.lang = 'pt-BR'
   sair.mockReset()
+  downloads.length = 0
+  servidor.use(
+    http.get('*/api/v1/admin/ocorrencias/export.csv', () =>
+      new HttpResponse('numero;tipo\n12;ENTULHO', {
+        headers: {
+          'Content-Type': 'text/csv;charset=UTF-8',
+          'Content-Disposition': 'attachment; filename="ocorrencias-2026-11-24.csv"',
+        },
+      }),
+    ),
+  )
 })
 
 describe('Layout do painel', () => {
@@ -126,5 +180,16 @@ describe('Layout do painel', () => {
 
     expect(await screen.findByRole('heading', { name: 'Registrar ponto' })).toBeInTheDocument()
     expect(screen.getByTestId('local-atual')).toHaveTextContent(/^\/registrar$/)
+  })
+
+  it('Exportar planilha baixa o CSV com o nome do cabeçalho', async () => {
+    const usuario = userEvent.setup()
+    renderizar()
+
+    const menu = await screen.findByRole('navigation', { name: 'Menu da equipe' })
+    await usuario.click(within(menu).getByRole('button', { name: 'Exportar planilha' }))
+
+    await waitFor(() => expect(downloads).toContain('ocorrencias-2026-11-24.csv'))
+    expect(URL.revokeObjectURL).toHaveBeenCalledWith('blob:falso')
   })
 })

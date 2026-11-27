@@ -315,7 +315,9 @@ export function ListaOcorrencias() {
   }, [filtro, tentativa])
 
   // Todos os "mudanças de estado da busca" partem dos eventos (o efeito só
-  // busca): o reset para carregando nunca acontece dentro do efeito.
+  // busca): o reset para carregando nunca acontece dentro do efeito. A busca
+  // é disparada apenas pela mudança da URL — misturar `tentativa` com
+  // `setParams` geraria dois commits e duas requisições.
   function prepararBusca() {
     setCarregando(true)
     setErro(null)
@@ -327,16 +329,19 @@ export function ListaOcorrencias() {
   }
 
   function aoAplicar() {
+    const novos = rascunhoParaParams(rascunho)
+    // Mesmos filtros que já estão na URL: nada a buscar (evita carregando
+    // preso, já que o efeito não reexecutaria).
+    if (new URLSearchParams(novos).toString() === filtroChave) return
     prepararBusca()
-    setParams(rascunhoParaParams(rascunho))
-    setTentativa((atual) => atual + 1)
+    setParams(novos)
   }
 
   function aoLimpar() {
     setRascunho(rascunhoVazio)
+    if (filtroChave === '') return
     prepararBusca()
     setParams({})
-    setTentativa((atual) => atual + 1)
   }
 
   function irParaPagina(indice: number) {
@@ -348,9 +353,9 @@ export function ListaOcorrencias() {
       novos.delete('pagina')
     }
     setParams(novos)
-    setTentativa((atual) => atual + 1)
   }
 
+  // Único uso de `tentativa`: refazer a mesma busca sem mudar a URL.
   function aoTentarDeNovo() {
     prepararBusca()
     setTentativa((atual) => atual + 1)
