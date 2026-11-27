@@ -1,0 +1,119 @@
+/* Lista de ocorrências (Fase 4): filtros, tabela/cartões e paginação. */
+
+/* Formulário de filtros */
+.lista__filtros {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  gap: var(--espaco-medio);
+  padding: var(--espaco-medio);
+  margin-top: var(--espaco-medio);
+  background-color: var(--cor-fundo-claro);
+  border-radius: var(--raio-botao);
+}
+
+.lista__filtros-acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espaco-pequeno);
+  grid-column: 1 / -1;
+}
+
+/* Exportação */
+.lista__exportacao {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espaco-pequeno);
+  margin-top: var(--espaco-medio);
+}
+
+.lista__erro-exportacao {
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--cor-erro);
+}
+
+.lista__acoes {
+  margin-top: var(--espaco-pequeno);
+}
+
+/* Total de resultados (role="status") */
+.lista__total {
+  margin: var(--espaco-grande) 0 0;
+  color: var(--cor-texto-suave);
+}
+
+/* Tabela (≥ 48 rem) */
+.lista__tabela {
+  width: 100%;
+  margin-top: var(--espaco-pequeno);
+  border-collapse: collapse;
+}
+
+.lista__tabela caption {
+  padding-bottom: var(--espaco-pequeno);
+  font-weight: 600;
+  text-align: left;
+}
+
+.lista__tabela th,
+.lista__tabela td {
+  padding: 0.625rem 0.75rem;
+  text-align: left;
+  vertical-align: middle;
+  border-bottom: 1px solid var(--cor-borda);
+}
+
+.lista__tabela th {
+  background-color: var(--cor-fundo-claro);
+}
+
+/* Cartões (< 48 rem) */
+.lista__cartoes {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
+  gap: var(--espaco-medio);
+  padding: 0;
+  margin: var(--espaco-medio) 0 0;
+  list-style: none;
+}
+
+.lista__cartao {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+}
+
+.lista__cartao-cabecalho {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--espaco-pequeno);
+}
+
+.lista__cartao-data {
+  font-size: 0.875rem;
+  color: var(--cor-texto-suave);
+}
+
+.lista__cartao-emblemas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espaco-pequeno);
+}
+
+/* Paginação */
+.lista__paginacao {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--espaco-medio);
+  margin-top: var(--espaco-grande);
+}
+
+.lista__paginacao-atual {
+  font-weight: 600;
+}
