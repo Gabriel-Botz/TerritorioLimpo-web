@@ -1,8 +1,11 @@
 import { useEffect, useRef, useState } from 'react'
 import { NavLink, Outlet, useNavigate } from 'react-router'
-import { LayoutDashboard, List, LogOut, Menu, Plus, X } from 'lucide-react'
+import { Download, LayoutDashboard, List, LogOut, Menu, Plus, X } from 'lucide-react'
 import { useSessao } from '../autenticacao/useSessao'
 import logoProjeto from '../assets/logo-projeto.png'
+import { exportarCsv } from '../api/admin'
+import { ErroApi } from '../api/http'
+import { baixarArquivo } from '../util/download'
 import { instituicao } from '../util/instituicao'
 import { Botao } from './Botao'
 import './LayoutAdmin.css'
@@ -17,6 +20,8 @@ const itensMenu = [
  *  "Equipe" e Sair, área principal branca. No celular o menu vira botão. */
 export function LayoutAdmin() {
   const [menuAberto, setMenuAberto] = useState(false)
+  const [exportando, setExportando] = useState(false)
+  const [erroExportacao, setErroExportacao] = useState<string | null>(null)
   const botaoMenu = useRef<HTMLButtonElement>(null)
   const { sair } = useSessao()
   const navegar = useNavigate()
@@ -36,6 +41,22 @@ export function LayoutAdmin() {
   async function aoSair() {
     await sair()
     navegar('/admin/login', { replace: true })
+  }
+
+  /** Exporta o CSV completo (sem filtros, §7.5) e baixa no navegador. */
+  async function aoExportar() {
+    setExportando(true)
+    setErroExportacao(null)
+    try {
+      const arquivo = await exportarCsv({})
+      baixarArquivo(arquivo.conteudo, arquivo.nome)
+    } catch (falha: unknown) {
+      setErroExportacao(
+        falha instanceof ErroApi ? falha.detalhe : 'Não foi possível exportar a planilha.',
+      )
+    } finally {
+      setExportando(false)
+    }
   }
 
   return (
@@ -71,6 +92,21 @@ export function LayoutAdmin() {
               {item.rotulo}
             </NavLink>
           ))}
+
+          <Botao
+            variante="claro"
+            className="menu-admin__exportar"
+            onClick={aoExportar}
+            carregando={exportando}
+          >
+            <Download size={20} aria-hidden="true" />
+            {exportando ? 'Gerando planilha…' : 'Exportar planilha'}
+          </Botao>
+          {erroExportacao !== null && (
+            <p className="menu-admin__erro" role="alert">
+              {erroExportacao}
+            </p>
+          )}
 
           <Botao variante="claro" className="menu-admin__sair" onClick={aoSair}>
             <LogOut size={20} aria-hidden="true" />

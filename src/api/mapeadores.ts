@@ -185,3 +185,21 @@ export function paraRequestFiltro(filtro: FiltroOcorrencia): Dto.FiltrosOcorrenc
     size: filtro.tamanho,
   }
 }
+
+/**
+ * Monta a query string da listagem/export com os nomes do contrato
+ * (API-FRONT §7.4/§7.15). Campos vazios ficam de fora.
+ */
+export function paraQueryFiltro(dto: Dto.FiltrosOcorrencia): string {
+  const params = new URLSearchParams()
+  if (dto.status) params.set('status', dto.status)
+  if (dto.type) params.set('type', dto.type)
+  if (dto.prioridade) params.set('prioridade', dto.prioridade)
+  if (dto.hasCoordinates !== undefined) params.set('hasCoordinates', String(dto.hasCoordinates))
+  if (dto.from) params.set('from', dto.from)
+  if (dto.to) params.set('to', dto.to)
+  if (dto.q) params.set('q', dto.q)
+  if (dto.page !== undefined) params.set('page', String(dto.page))
+  if (dto.size !== undefined) params.set('size', String(dto.size))
+  return params.toString()
+}

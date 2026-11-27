@@ -1,0 +1,104 @@
+/* Painel da equipe (Fase 4): cartões, outros indicadores e últimas. */
+
+.painel__subtitulo {
+  margin-top: 0;
+  color: var(--cor-texto-suave);
+}
+
+.painel__acoes {
+  margin-top: var(--espaco-pequeno);
+}
+
+.painel__vazio {
+  color: var(--cor-texto-suave);
+}
+
+/* Quatro cartões de indicadores */
+.painel__cartoes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+  gap: var(--espaco-medio);
+  padding: 0;
+  margin: var(--espaco-medio) 0 0;
+  list-style: none;
+}
+
+.painel__cartao {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.painel__cartao-icone {
+  color: var(--cor-marinho);
+}
+
+.painel__cartao-numero {
+  font-size: 2rem;
+  line-height: 1.1;
+}
+
+.painel__cartao-rotulo {
+  color: var(--cor-texto-suave);
+}
+
+/* Seções com h2 */
+.painel__secao {
+  margin-top: var(--espaco-grande);
+}
+
+.painel__secao h2 {
+  font-size: 1.25rem;
+}
+
+.painel__indicadores {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: var(--espaco-pequeno);
+  margin: var(--espaco-medio) 0 0;
+}
+
+.painel__indicador {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--espaco-medio);
+  padding: 0.5rem 0.75rem;
+  background-color: var(--cor-fundo-claro);
+  border-radius: var(--raio-botao);
+}
+
+.painel__indicador dd {
+  margin: 0;
+  font-weight: 700;
+}
+
+/* Últimas ocorrências */
+.painel__ultimas {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-pequeno);
+  padding: 0;
+  margin: var(--espaco-medio) 0;
+  list-style: none;
+}
+
+.painel__ultima {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espaco-pequeno);
+  min-height: var(--altura-botao-minima);
+  padding: 0.5rem 0.75rem;
+  background-color: var(--cor-fundo-claro);
+  border-radius: var(--raio-botao);
+  text-decoration: none;
+}
+
+.painel__ultima:hover {
+  background-color: var(--cor-branco);
+  outline: 1px solid var(--cor-borda-campo);
+}
+
+.painel__ver-todas {
+  font-weight: 600;
+}
