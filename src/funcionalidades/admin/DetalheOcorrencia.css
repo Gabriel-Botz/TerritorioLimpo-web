@@ -42,6 +42,33 @@
   margin-top: var(--espaco-grande);
 }
 
+.detalhe section > h3 {
+  margin: var(--espaco-grande) 0 var(--espaco-medio);
+}
+
+/* Linha de botões secundários (gerar/copiar texto) */
+.detalhe__acoes-linha {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espaco-pequeno);
+}
+
+/* Opção de usar o texto gerado (checkbox com alvo de toque) */
+.detalhe__checkbox {
+  display: flex;
+  align-items: center;
+  gap: var(--espaco-pequeno);
+  min-height: var(--altura-botao-minima);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.detalhe__checkbox input {
+  width: 1.25rem;
+  height: 1.25rem;
+  accent-color: var(--cor-marinho);
+}
+
 .detalhe__nota,
 .detalhe__nota-fixa,
 .detalhe__evento-observacao {
@@ -113,6 +140,16 @@
   padding: 0;
   margin: var(--espaco-medio) 0 0;
   list-style: none;
+}
+
+.detalhe__foto {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-pequeno);
+}
+
+.detalhe__foto-acao {
+  align-self: flex-start;
 }
 
 .detalhe__foto img {

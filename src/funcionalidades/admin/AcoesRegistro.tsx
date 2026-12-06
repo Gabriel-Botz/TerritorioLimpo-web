@@ -5,35 +5,21 @@ import {
   marcarAreaVulneravel,
   mudarSituacao,
 } from '../../api/detalhe'
-import { ErroApi } from '../../api/http'
 import { Alerta } from '../../componentes/Alerta'
 import { Botao } from '../../componentes/Botao'
 import { Campo } from '../../componentes/Campo'
 import { GrupoOpcoes, Opcao } from '../../componentes/GrupoOpcoes'
 import { niveisPrioridade, situacoes } from '../../tipos'
 import type { Ocorrencia, Prioridade, Situacao } from '../../tipos'
+import { mensagemDaFalha } from '../../util/erros'
+import { LIMITES_DETALHE } from '../../util/limitesDetalhe'
 import { rotulosPrioridade, rotulosSituacao } from '../../util/rotulos'
 import './AcoesRegistro.css'
-
-/** Limites do contrato (API-FRONT §7.8–§7.11). */
-const LIMITES = {
-  observacao: 2000,
-  motivo: 500,
-} as const
 
 interface PropsAcoesRegistro {
   ocorrencia: Ocorrencia
   /** Substitui o estado local pelo detalhe atualizado (sem novo fetch). */
   aoAtualizar: (nova: Ocorrencia) => void
-}
-
-/** Mensagem de uma falha de requisição, incluindo os erros de campo, se houver. */
-function mensagemDaFalha(falha: unknown, padrao: string): string {
-  if (!(falha instanceof ErroApi)) return padrao
-  if (falha.erros.length > 0) {
-    return [falha.detalhe, ...falha.erros.map((erro) => erro.mensagem)].join(' ')
-  }
-  return falha.detalhe
 }
 
 /** Atualizar situação (§7.8): 6 situações, observação condicional, 409/422. */
@@ -71,8 +57,8 @@ function FormularioSituacao({ ocorrencia, aoAtualizar }: PropsAcoesRegistro) {
       setErros({ observacao: 'Informe o motivo para reabrir uma ocorrência já resolvida.' })
       return
     }
-    if (observacao.length > LIMITES.observacao) {
-      setErros({ observacao: `A observação pode ter no máximo ${LIMITES.observacao} caracteres.` })
+    if (observacao.length > LIMITES_DETALHE.observacao) {
+      setErros({ observacao: `A observação pode ter no máximo ${LIMITES_DETALHE.observacao} caracteres.` })
       return
     }
 
@@ -126,8 +112,8 @@ function FormularioSituacao({ ocorrencia, aoAtualizar }: PropsAcoesRegistro) {
         erro={erros.observacao ?? null}
         dica={
           obrigatoria
-            ? `Obrigatória nesta situação: ${observacao.length} de ${LIMITES.observacao} caracteres.`
-            : `${observacao.length} de ${LIMITES.observacao} caracteres.`
+            ? `Obrigatória nesta situação: ${observacao.length} de ${LIMITES_DETALHE.observacao} caracteres.`
+            : `${observacao.length} de ${LIMITES_DETALHE.observacao} caracteres.`
         }
       >
         {(props) => (
@@ -170,8 +156,8 @@ function FormularioPrioridade({ ocorrencia, aoAtualizar }: PropsAcoesRegistro) {
       setErros({ prioridade: 'Selecione a prioridade.' })
       return
     }
-    if (motivo.length > LIMITES.motivo) {
-      setErros({ motivo: `O motivo pode ter no máximo ${LIMITES.motivo} caracteres.` })
+    if (motivo.length > LIMITES_DETALHE.motivo) {
+      setErros({ motivo: `O motivo pode ter no máximo ${LIMITES_DETALHE.motivo} caracteres.` })
       return
     }
 
@@ -222,7 +208,7 @@ function FormularioPrioridade({ ocorrencia, aoAtualizar }: PropsAcoesRegistro) {
         rotulo="Motivo"
         opcional
         erro={erros.motivo ?? null}
-        dica={`${motivo.length} de ${LIMITES.motivo} caracteres.`}
+        dica={`${motivo.length} de ${LIMITES_DETALHE.motivo} caracteres.`}
       >
         {(props) => (
           <textarea
