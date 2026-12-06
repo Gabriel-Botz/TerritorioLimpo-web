@@ -1,0 +1,10 @@
+/* Ações do resumo do detalhe (Fase 5): situação, prioridade, área e localização. */
+
+.detalhe-acao {
+  display: grid;
+  gap: var(--espaco-medio);
+  max-width: var(--largura-formulario);
+  padding: var(--espaco-medio);
+  background-color: var(--cor-fundo-claro);
+  border-radius: var(--raio-botao);
+}

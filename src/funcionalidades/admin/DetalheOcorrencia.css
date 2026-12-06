@@ -1,0 +1,182 @@
+/* Detalhe da ocorrência (Fase 5): cabeçalho, âncoras e seções (§7.8). */
+
+.detalhe__cabecalho {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espaco-pequeno);
+}
+
+.detalhe__emblemas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espaco-pequeno);
+}
+
+/* Navegação por âncoras no topo */
+.detalhe__nav {
+  margin-top: var(--espaco-medio);
+  padding: var(--espaco-pequeno) 0;
+  border-top: 1px solid var(--cor-borda);
+  border-bottom: 1px solid var(--cor-borda);
+}
+
+.detalhe__nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espaco-pequeno) var(--espaco-medio);
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.detalhe__nav a {
+  display: inline-block;
+  padding: 0.625rem 0;
+  font-weight: 600;
+}
+
+/* Seções */
+.detalhe section {
+  margin-top: var(--espaco-grande);
+}
+
+.detalhe__nota,
+.detalhe__nota-fixa,
+.detalhe__evento-observacao {
+  color: var(--cor-texto-suave);
+}
+
+.detalhe__nota {
+  font-size: 0.875rem;
+}
+
+.detalhe__nota-fixa {
+  margin-bottom: var(--espaco-medio);
+}
+
+.detalhe__vazio {
+  margin: 0;
+  color: var(--cor-texto-suave);
+}
+
+/* Resumo (lista de definição) */
+.detalhe__resumo {
+  margin: var(--espaco-medio) 0 0;
+}
+
+.detalhe__resumo > div {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.125rem;
+  padding: var(--espaco-pequeno) 0;
+  border-bottom: 1px solid var(--cor-borda);
+}
+
+.detalhe__resumo dt {
+  font-weight: 600;
+}
+
+.detalhe__resumo dd {
+  margin: 0;
+}
+
+.detalhe__motivos {
+  padding-left: 1.25rem;
+  margin: 0.25rem 0 0;
+}
+
+.detalhe__acoes {
+  display: grid;
+  gap: var(--espaco-pequeno);
+  margin-top: var(--espaco-grande);
+}
+
+.detalhe__acoes h3 {
+  margin: var(--espaco-medio) 0 0;
+}
+
+.detalhe__acoes h3:first-child {
+  margin-top: 0;
+}
+
+.detalhe__acoes > form {
+  margin-bottom: var(--espaco-medio);
+}
+
+/* Fotos */
+.detalhe__fotos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr));
+  gap: var(--espaco-medio);
+  padding: 0;
+  margin: var(--espaco-medio) 0 0;
+  list-style: none;
+}
+
+.detalhe__foto img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-botao);
+}
+
+.detalhe__foto .detalhe__vazio {
+  padding: var(--espaco-medio);
+  background-color: var(--cor-fundo-claro);
+  border-radius: var(--raio-botao);
+}
+
+/* Histórico, encaminhamentos e notas */
+.detalhe__historico,
+.detalhe__lista-simples {
+  display: grid;
+  gap: var(--espaco-medio);
+  padding-left: 1.25rem;
+  margin: var(--espaco-medio) 0 0;
+}
+
+.detalhe__evento {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--espaco-pequeno);
+  margin: 0;
+}
+
+.detalhe__evento time,
+.detalhe__evento span {
+  font-size: 0.875rem;
+  color: var(--cor-texto-suave);
+}
+
+.detalhe__evento-observacao,
+.detalhe__evento-autor {
+  margin: 0.25rem 0 0;
+  font-size: 0.875rem;
+}
+
+.detalhe__evento-autor {
+  color: var(--cor-texto-suave);
+}
+
+/* Texto de encaminhamento quebra linha onde foi gerado (§7.8.4) */
+.detalhe__texto {
+  padding: var(--espaco-pequeno);
+  margin: var(--espaco-pequeno) 0 0;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+  background-color: var(--cor-fundo-claro);
+  border-radius: var(--raio-botao);
+}
+
+@media (min-width: 40rem) {
+  .detalhe__resumo > div {
+    grid-template-columns: 15rem 1fr;
+    gap: var(--espaco-medio);
+  }
+}
