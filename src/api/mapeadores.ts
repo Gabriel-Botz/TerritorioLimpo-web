@@ -15,7 +15,9 @@ import type {
   Ocorrencia,
   OcorrenciaResumo,
   Pagina,
+  Prioridade,
   ResultadoRegistro,
+  Situacao,
 } from '../tipos'
 
 export function paraResultadoRegistro(dto: Dto.OcorrenciaCreatedResponse): ResultadoRegistro {
@@ -184,6 +186,72 @@ export function paraRequestFiltro(filtro: FiltroOcorrencia): Dto.FiltrosOcorrenc
     page: filtro.pagina,
     size: filtro.tamanho,
   }
+}
+
+/** PATCH …/status (§7.8): `observacao` só vai quando há texto. */
+export function paraRequestStatus(
+  situacao: Situacao,
+  observacao?: string | null,
+): Dto.StatusChangeRequest {
+  const request: Dto.StatusChangeRequest = { status: situacao }
+  if (observacao) request.observacao = observacao
+  return request
+}
+
+/** PATCH …/prioridade (§7.9): `reason` é opcional. */
+export function paraRequestPrioridade(
+  prioridade: Prioridade,
+  motivo?: string | null,
+): Dto.PrioridadeChangeRequest {
+  const request: Dto.PrioridadeChangeRequest = { prioridade }
+  if (motivo) request.reason = motivo
+  return request
+}
+
+/** PATCH …/vulneravel-area (§7.10): aceita `true`, `false` ou `null`. */
+export function paraRequestAreaVulneravel(
+  valor: boolean | null,
+): Dto.VulneravelAreaRequest {
+  return { inVulneravelArea: valor }
+}
+
+/** PATCH …/localizacao (§7.11): precisão opcional. */
+export function paraRequestLocalizacao(coordenadas: {
+  latitude: number
+  longitude: number
+  precisaoMetros?: number | null
+}): Dto.LocalizacaoConfirmRequest {
+  const request: Dto.LocalizacaoConfirmRequest = {
+    latitude: coordenadas.latitude,
+    longitude: coordenadas.longitude,
+  }
+  if (coordenadas.precisaoMetros !== undefined && coordenadas.precisaoMetros !== null) {
+    request.precisaoMeters = coordenadas.precisaoMetros
+  }
+  return request
+}
+
+/** POST …/observacaos (§7.12): nota interna. */
+export function paraRequestNota(corpo: string): Dto.ObservacaoCreateRequest {
+  return { body: corpo }
+}
+
+/** POST …/encaminhamentos (§7.14): campos vazios ficam de fora. */
+export function paraRequestEncaminhamento(dados: {
+  destino: string
+  canal: string
+  encaminhadoEm?: string
+  protocoloOrgao?: string
+  textoSolicitacao?: string
+}): Dto.EncaminhamentoCriarRequest {
+  const request: Dto.EncaminhamentoCriarRequest = {
+    destination: dados.destino,
+    channel: dados.canal,
+  }
+  if (dados.encaminhadoEm) request.referredAt = dados.encaminhadoEm
+  if (dados.protocoloOrgao) request.protocolNumber = dados.protocoloOrgao
+  if (dados.textoSolicitacao) request.requestText = dados.textoSolicitacao
+  return request
 }
 
 /**
