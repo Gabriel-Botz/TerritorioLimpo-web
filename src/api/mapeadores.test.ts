@@ -8,8 +8,14 @@ import {
   paraOcorrencia,
   paraPagina,
   paraQueryFiltro,
+  paraRequestAreaVulneravel,
+  paraRequestEncaminhamento,
   paraRequestFiltro,
+  paraRequestLocalizacao,
+  paraRequestNota,
+  paraRequestPrioridade,
   paraRequestRegistro,
+  paraRequestStatus,
   paraResumoOcorrencia,
   paraResultadoRegistro,
 } from './mapeadores'
@@ -334,5 +340,72 @@ describe('paraQueryFiltro', () => {
     expect(somenteFalso.has('status')).toBe(false)
 
     expect(paraQueryFiltro(paraRequestFiltro({}))).toBe('')
+  })
+})
+
+describe('requests do detalhe', () => {
+  it('paraRequestStatus usa status/observacao e omite observação vazia', () => {
+    expect(paraRequestStatus('RESOLVIDA', 'Local atendido pela equipe.')).toEqual({
+      status: 'RESOLVIDA',
+      observacao: 'Local atendido pela equipe.',
+    })
+    expect(paraRequestStatus('EM_ANALISE')).toEqual({ status: 'EM_ANALISE' })
+    expect(paraRequestStatus('EM_ANALISE', '')).toEqual({ status: 'EM_ANALISE' })
+  })
+
+  it('paraRequestPrioridade usa prioridade/reason do contrato', () => {
+    expect(paraRequestPrioridade('ALTA', 'Retorno da equipe: risco iminente')).toEqual({
+      prioridade: 'ALTA',
+      reason: 'Retorno da equipe: risco iminente',
+    })
+    expect(paraRequestPrioridade('BAIXA')).toEqual({ prioridade: 'BAIXA' })
+  })
+
+  it('paraRequestAreaVulneravel aceita true, false e null', () => {
+    expect(paraRequestAreaVulneravel(true)).toEqual({ inVulneravelArea: true })
+    expect(paraRequestAreaVulneravel(false)).toEqual({ inVulneravelArea: false })
+    expect(paraRequestAreaVulneravel(null)).toEqual({ inVulneravelArea: null })
+  })
+
+  it('paraRequestLocalizacao usa precisaoMeters só quando informada', () => {
+    expect(paraRequestLocalizacao({ latitude: -22.505, longitude: -43.178 })).toEqual({
+      latitude: -22.505,
+      longitude: -43.178,
+    })
+    expect(
+      paraRequestLocalizacao({ latitude: -22.505, longitude: -43.178, precisaoMetros: 8.2 }),
+    ).toEqual({ latitude: -22.505, longitude: -43.178, precisaoMeters: 8.2 })
+    expect(
+      paraRequestLocalizacao({ latitude: 0, longitude: 0, precisaoMetros: null }),
+    ).toEqual({ latitude: 0, longitude: 0 })
+  })
+
+  it('paraRequestNota usa o campo body', () => {
+    expect(paraRequestNota('Verificado in loco, ponto confirmado.')).toEqual({
+      body: 'Verificado in loco, ponto confirmado.',
+    })
+  })
+
+  it('paraRequestEncaminhamento converte campos e omite os opcionais', () => {
+    expect(
+      paraRequestEncaminhamento({
+        destino: 'Saneamento Básico',
+        canal: 'E-mail',
+        encaminhadoEm: '2026-11-25T10:00:00Z',
+        protocoloOrgao: '2026-123',
+        textoSolicitacao: 'SOLICITAÇÃO DE COLETA',
+      }),
+    ).toEqual({
+      destination: 'Saneamento Básico',
+      channel: 'E-mail',
+      referredAt: '2026-11-25T10:00:00Z',
+      protocolNumber: '2026-123',
+      requestText: 'SOLICITAÇÃO DE COLETA',
+    })
+
+    expect(paraRequestEncaminhamento({ destino: 'CET', canal: 'Telefone' })).toEqual({
+      destination: 'CET',
+      channel: 'Telefone',
+    })
   })
 })

@@ -4,7 +4,7 @@
  * último ponto (ex.: `data.type` → `type`).
  */
 
-import type { ErroCampoApi } from '../api/http'
+import { ErroApi, type ErroCampoApi } from '../api/http'
 import type { ErroTela } from '../componentes/ResumoErros'
 
 /** id da tela (DOM) por nome de campo do contrato, em minúsculas. */
@@ -39,4 +39,13 @@ export function errosDaApiParaTela(erros: ErroCampoApi[]): ErroTela[] {
   }
 
   return tela
+}
+
+/** Mensagem de uma falha de requisição, com os erros de campo quando existirem. */
+export function mensagemDaFalha(falha: unknown, padrao: string): string {
+  if (!(falha instanceof ErroApi)) return padrao
+  if (falha.erros.length > 0) {
+    return [falha.detalhe, ...falha.erros.map((erro) => erro.mensagem)].join(' ')
+  }
+  return falha.detalhe
 }
