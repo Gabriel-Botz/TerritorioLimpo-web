@@ -1,20 +1,25 @@
 import { Link } from 'react-router'
+import { MapPin } from 'lucide-react'
 import logoUnifase from '../assets/logo-unifase.png'
 import { instituicao } from '../util/instituicao'
 import './RodapeSite.css'
 
-/** Rodapé institucional: unidade, slogan, faixa clara de realização e
- *  link discreto para o painel da equipe. */
+/** Rodapé institucional: unidade, slogan central, link discreto para o
+ *  painel da equipe e faixa clara de realização. */
 export function RodapeSite() {
   return (
     <footer className="rodape">
       <div className="rodape__principal folha">
-        <div>
-          <p className="rodape__unidade">
-            {instituicao.nomeUnidade} · {instituicao.municipio}
-          </p>
-          <p className="rodape__slogan">{instituicao.slogan}</p>
+        <div className="rodape__unidade-bloco">
+          <span className="rodape__icone" aria-hidden="true">
+            <MapPin size={20} />
+          </span>
+          <div>
+            <p className="rodape__unidade">{instituicao.nomeUnidade}</p>
+            <p className="rodape__municipio">{instituicao.municipio}</p>
+          </div>
         </div>
+        <p className="rodape__slogan">{instituicao.slogan}</p>
         <Link to="/admin/login" className="rodape__painel">
           Painel da equipe
         </Link>

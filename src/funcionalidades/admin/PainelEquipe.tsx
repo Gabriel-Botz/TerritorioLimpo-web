@@ -16,10 +16,10 @@ import './PainelEquipe.css'
 
 /** Os quatro cartões principais (§7.6). */
 const cartoes = [
-  { chave: 'totalRegistros', rotulo: 'Total de registros', icone: Inbox },
-  { chave: 'emAnalise', rotulo: 'Em análise', icone: Search },
-  { chave: 'emAndamento', rotulo: 'Em andamento', icone: Send },
-  { chave: 'resolvidas', rotulo: 'Resolvidas', icone: Check },
+  { chave: 'totalRegistros', rotulo: 'Total de registros', icone: Inbox, tom: 'total' },
+  { chave: 'emAnalise', rotulo: 'Em análise', icone: Search, tom: 'analise' },
+  { chave: 'emAndamento', rotulo: 'Em andamento', icone: Send, tom: 'andamento' },
+  { chave: 'resolvidas', rotulo: 'Resolvidas', icone: Check, tom: 'resolvidas' },
 ] as const
 
 /** "Outros indicadores" (§7.6), na ordem do prompt. */
@@ -120,7 +120,7 @@ export function PainelEquipe() {
           <ul className="painel__cartoes">
             {cartoes.map((cartao) => (
               <li key={cartao.chave}>
-                <Cartao className="painel__cartao">
+                <Cartao className={`painel__cartao painel__cartao--${cartao.tom}`}>
                   <cartao.icone size={24} aria-hidden="true" className="painel__cartao-icone" />
                   <strong className="painel__cartao-numero">
                     {formatarNumero(indicadores[cartao.chave])}

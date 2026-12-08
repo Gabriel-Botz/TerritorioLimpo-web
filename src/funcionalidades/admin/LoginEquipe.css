@@ -13,9 +13,7 @@
   max-width: 26rem;
   padding: var(--espaco-grande);
   background-color: var(--cor-branco);
-  border: 1px solid var(--cor-borda);
   border-radius: var(--raio-cartao);
-  box-shadow: var(--sombra-cartao);
 }
 
 .login-equipe__logo {
@@ -26,7 +24,7 @@
 
 .login-equipe__titulo {
   margin: 0;
-  text-align: center;
+  text-align: left;
   font-size: 1.5rem;
 }
 

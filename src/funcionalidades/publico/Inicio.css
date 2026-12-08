@@ -22,9 +22,19 @@
   gap: 1rem;
 }
 
+/* CTA do destaque em pílula (protótipo). */
+.inicio__destaque-texto .botao {
+  border-radius: 999px;
+  padding-inline: 1.5rem;
+}
+
 .inicio__descricao {
   max-width: 40rem;
   color: var(--cor-texto-suave);
+}
+
+.inicio__imagem {
+  position: relative;
 }
 
 .inicio__imagem img {
@@ -32,6 +42,22 @@
   height: auto;
   border-radius: var(--raio-cartao);
   box-shadow: var(--sombra-cartao);
+}
+
+/* Frase manuscrita sobre a foto (decorativa, como no protótipo). */
+.inicio__imagem-frase {
+  position: absolute;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  max-width: 12rem;
+  font-family: 'Segoe Script', 'Bradley Hand', 'Comic Sans MS', cursive;
+  font-size: 1.25rem;
+  line-height: 1.3;
+  text-align: center;
+  color: var(--cor-branco);
+  text-shadow: 0 1px 4px rgb(0 0 0 / 0.55);
+  transform: rotate(-4deg);
+  pointer-events: none;
 }
 
 /* --- Seções --- */
@@ -67,8 +93,10 @@
 .inicio__cartao {
   display: flex;
   flex-direction: column;
+  align-items: center;
   gap: 0.5rem;
   width: 100%;
+  text-align: center;
 }
 
 .inicio__cartao-icone {
@@ -104,9 +132,8 @@
   width: 2.5rem;
   height: 2.5rem;
   font-weight: 700;
-  color: var(--cor-marinho);
-  background-color: var(--cor-fundo-claro);
-  border: 2px solid var(--cor-azul-medio);
+  color: var(--cor-branco);
+  background-color: var(--cor-marinho);
   border-radius: 999px;
 }
 
@@ -119,6 +146,13 @@
 }
 
 /* --- Avisos --- */
+
+/* Seção institucional em bloco claro (equivalente à faixa "Nosso território"). */
+#sobre {
+  padding: var(--espaco-grande) var(--espaco-medio);
+  background-color: var(--cor-fundo-claro);
+  border-radius: var(--raio-cartao);
+}
 
 .inicio__avisos {
   display: flex;
@@ -167,5 +201,29 @@
 @media (min-width: 64rem) {
   .inicio__cartoes {
     grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* --- Celular: destaque em cartão navy (protótipo mobile) --- */
+
+@media (max-width: 47.99rem) {
+  .inicio__destaque-texto {
+    padding: 1.5rem;
+    background-color: var(--cor-marinho);
+    border-radius: var(--raio-cartao);
+  }
+
+  .inicio__destaque .inicio__destaque-texto h1,
+  .inicio__destaque .inicio__descricao {
+    color: var(--cor-branco);
+  }
+
+  .inicio__destaque .inicio__destaque-texto .botao {
+    background-color: var(--cor-branco);
+    color: var(--cor-marinho);
+  }
+
+  .inicio__destaque .inicio__destaque-texto .botao:hover:not(:disabled) {
+    background-color: var(--cor-fundo-claro);
   }
 }

@@ -1,4 +1,4 @@
-import { Camera, CircleCheck, ListChecks, MapPin, TriangleAlert } from 'lucide-react'
+import { ArrowRight, Camera, CircleCheck, ListChecks, MapPin, TriangleAlert } from 'lucide-react'
 import heroWebp from '../../assets/hero-territorio.webp'
 import heroJpg from '../../assets/hero-territorio.jpg'
 import { Cartao } from '../../componentes/Cartao'
@@ -60,12 +60,20 @@ export function Inicio() {
             envia uma foto e compartilha a coordenada; a equipe recebe o registro e acompanha cada
             caso.
           </p>
-          <LinkBotao to="/registrar">Registrar ponto de descarte</LinkBotao>
+          <LinkBotao to="/registrar">
+            Registrar ponto de descarte
+            <ArrowRight size={18} aria-hidden="true" />
+          </LinkBotao>
         </div>
-        <picture className="inicio__imagem">
-          <source srcSet={heroWebp} type="image/webp" />
-          <img src={heroJpg} width={1280} height={801} alt="Casas entre morros verdes" />
-        </picture>
+        <div className="inicio__imagem">
+          <picture>
+            <source srcSet={heroWebp} type="image/webp" />
+            <img src={heroJpg} width={1280} height={801} alt="Casas entre morros verdes" />
+          </picture>
+          <span className="inicio__imagem-frase" aria-hidden="true">
+            Um território mais saudável é possível!
+          </span>
+        </div>
       </section>
 
       <section className="inicio__secao" aria-label="Como ajudar">

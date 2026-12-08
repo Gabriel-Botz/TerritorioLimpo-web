@@ -13,20 +13,22 @@
   flex-shrink: 0;
   padding: var(--espaco-medio);
   color: var(--cor-branco);
-  background-color: var(--cor-marinho);
+  background-color: var(--cor-marinho-escuro);
 }
 
 .menu-admin a {
   color: var(--cor-branco);
 }
 
+/* Bloco de marca: continuação da barra navy do topo (protótipo). */
 .menu-admin__marca {
   display: flex;
   align-items: center;
   gap: 0.625rem;
-  padding-bottom: var(--espaco-medio);
-  margin-bottom: var(--espaco-pequeno);
-  border-bottom: 1px solid var(--cor-azul-medio);
+  min-height: 3.5rem;
+  padding: 0.75rem 1rem;
+  margin: calc(-1 * var(--espaco-medio)) calc(-1 * var(--espaco-medio)) var(--espaco-pequeno);
+  background-color: var(--cor-marinho);
 }
 
 .menu-admin__marca img {
@@ -54,17 +56,28 @@
 }
 
 .menu-admin__item:hover {
-  background-color: var(--cor-marinho-escuro);
+  background-color: rgb(255 255 255 / 0.12);
 }
 
 .menu-admin__item--ativo {
   font-weight: 700;
-  background-color: var(--cor-marinho-escuro);
+  background-color: rgb(255 255 255 / 0.16);
+}
+
+/* Botões do menu como itens simples (protótipo). */
+.menu-admin .botao--claro {
+  width: 100%;
+  justify-content: flex-start;
+  color: var(--cor-branco);
+  background-color: transparent;
+  border-color: transparent;
+}
+
+.menu-admin .botao--claro:hover:not(:disabled) {
+  background-color: rgb(255 255 255 / 0.12);
 }
 
 .menu-admin__exportar {
-  justify-content: flex-start;
-  width: 100%;
   margin-top: var(--espaco-medio);
 }
 
@@ -92,14 +105,23 @@
   display: flex;
   align-items: center;
   gap: 0.75rem;
+  min-height: 3.5rem;
   padding: 0.625rem var(--espaco-medio);
-  background-color: var(--cor-branco);
-  border-bottom: 1px solid var(--cor-borda);
+  color: var(--cor-branco);
+  background-color: var(--cor-marinho);
+}
+
+.topo-admin a {
+  color: var(--cor-branco);
 }
 
 .topo-admin__identidade {
   font-weight: 600;
   margin-right: auto;
+  padding: 0.25rem 0.875rem;
+  font-size: 0.875rem;
+  border: 1px solid rgb(255 255 255 / 0.7);
+  border-radius: 999px;
 }
 
 .topo-admin__menu-botao {
@@ -109,11 +131,21 @@
   min-height: var(--altura-botao-minima);
   padding: 0.5rem 0.875rem;
   font-weight: 600;
-  color: var(--cor-marinho);
+  color: var(--cor-branco);
   background-color: transparent;
-  border: 1px solid var(--cor-marinho);
-  border-radius: var(--raio-botao);
+  border: 1px solid var(--cor-branco);
+  border-radius: 999px;
   cursor: pointer;
+}
+
+.topo-admin .botao--contorno {
+  color: var(--cor-branco);
+  background-color: transparent;
+  border-color: transparent;
+}
+
+.topo-admin .botao--contorno:hover:not(:disabled) {
+  background-color: rgb(255 255 255 / 0.14);
 }
 
 .layout-admin__conteudo {
@@ -124,11 +156,12 @@
 
 /* Aviso institucional sempre visível no painel (§7.5). */
 .layout-admin__nota {
-  padding-top: var(--espaco-medio);
+  padding: var(--espaco-medio);
   margin-top: var(--espaco-grande);
   font-size: 0.875rem;
-  color: var(--cor-texto-suave);
-  border-top: 1px solid var(--cor-borda);
+  color: var(--cor-texto);
+  background-color: var(--cor-fundo-claro);
+  border-radius: var(--raio-cartao);
 }
 
 /* Celular: menu em botão, empilhado */

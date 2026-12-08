@@ -35,7 +35,7 @@
 }
 
 .cabecalho__titulos strong {
-  font-size: 1.125rem;
+  font-size: 1.25rem;
 }
 
 .cabecalho__titulos small {
@@ -62,11 +62,16 @@
   gap: 1.25rem;
 }
 
+/* CTA do protótipo: pílula branca. */
+.cabecalho .botao {
+  border-radius: 999px;
+}
+
 .cabecalho__menu a:not(.botao) {
   display: inline-flex;
   align-items: center;
   min-height: var(--altura-botao-minima);
-  font-weight: 600;
+  font-weight: 500;
   text-decoration: none;
 }
 
