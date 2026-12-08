@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { NavLink, Outlet, useNavigate } from 'react-router'
-import { Download, LayoutDashboard, List, LogOut, Menu, Plus, X } from 'lucide-react'
+import { Download, LayoutDashboard, List, LogOut, Megaphone, Menu, Plus, X } from 'lucide-react'
 import { useSessao } from '../autenticacao/useSessao'
 import logoProjeto from '../assets/logo-projeto.png'
 import { exportarCsv } from '../api/admin'
@@ -140,7 +140,10 @@ export function LayoutAdmin() {
 
           <main id="conteudo" className="layout-admin__conteudo">
             <Outlet />
-            <p className="layout-admin__nota">{instituicao.avisoEncaminhamento}</p>
+            <p className="layout-admin__nota">
+              <Megaphone size={20} aria-hidden="true" />
+              <span>{instituicao.avisoEncaminhamento}</span>
+            </p>
           </main>
         </div>
       </div>

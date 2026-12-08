@@ -1,6 +1,6 @@
 import { useEffect, useState, type ReactNode } from 'react'
 import { Link } from 'react-router'
-import { Check, Inbox, Search, Send } from 'lucide-react'
+import { ArrowRight, Check, Eye, Inbox, Search, Send } from 'lucide-react'
 import { buscarIndicadores, listarOcorrencias } from '../../api/admin'
 import { ErroApi } from '../../api/http'
 import { Alerta } from '../../componentes/Alerta'
@@ -10,8 +10,9 @@ import { Cartao } from '../../componentes/Cartao'
 import { Carregando } from '../../componentes/Carregando'
 import { EmblemaStatus } from '../../componentes/EmblemaStatus'
 import type { Indicadores, OcorrenciaResumo } from '../../tipos'
-import { formatarDataHora, formatarNumero } from '../../util/formatacao'
+import { formatarData, formatarNumero } from '../../util/formatacao'
 import { formatarProtocolo } from '../../util/protocolo'
+import { rotulosTipoResiduo, rotulosVolume } from '../../util/rotulos'
 import './PainelEquipe.css'
 
 /** Os quatro cartões principais (§7.6). */
@@ -36,6 +37,14 @@ const outrosIndicadores = [
 interface EstadoPainel {
   indicadores: Indicadores
   ultimas: OcorrenciaResumo[]
+}
+
+/** Endereço + ponto de referência, ou o texto de localização por GPS (§7.7). */
+function localDaOcorrencia(item: OcorrenciaResumo): string {
+  if (item.endereco) {
+    return item.pontoReferencia ? `${item.endereco} — ${item.pontoReferencia}` : item.endereco
+  }
+  return item.pontoReferencia ?? 'Localização por GPS'
 }
 
 /** Painel da equipe (§7.6): indicadores, outros indicadores e últimas 5. */
@@ -145,19 +154,49 @@ export function PainelEquipe() {
 
           <section className="painel__secao" aria-labelledby="painel-ultimas">
             <h2 id="painel-ultimas">Últimas ocorrências</h2>
-            <ul className="painel__ultimas">
-              {ultimas.map((item) => (
-                <li key={item.id}>
-                  <Link className="painel__ultima" to={`/admin/ocorrencias/${item.id}`}>
-                    <strong>{formatarProtocolo(item.numero)}</strong>
-                    <EmblemaStatus situacao={item.situacao} />
-                    <span>{formatarDataHora(item.criadoEm)}</span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
+            <div className="painel__tabela-rolagem">
+              <table className="painel__tabela">
+                <caption>Últimas ocorrências registradas</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Protocolo</th>
+                    <th scope="col">Data</th>
+                    <th scope="col">Local</th>
+                    <th scope="col">Tipo</th>
+                    <th scope="col">Situação</th>
+                    <th scope="col">Ações</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {ultimas.map((item) => (
+                    <tr key={item.id}>
+                      <td>{formatarProtocolo(item.numero)}</td>
+                      <td>{formatarData(item.criadoEm)}</td>
+                      <td>{localDaOcorrencia(item)}</td>
+                      <td>
+                        {rotulosTipoResiduo[item.tipoResiduo]} (
+                        {rotulosVolume[item.volume].toLowerCase()} volume)
+                      </td>
+                      <td>
+                        <EmblemaStatus situacao={item.situacao} />
+                      </td>
+                      <td>
+                        <Link
+                          className="painel__acao"
+                          to={`/admin/ocorrencias/${item.id}`}
+                          aria-label={`Ver detalhes do registro ${formatarProtocolo(item.numero)}`}
+                        >
+                          <Eye size={18} aria-hidden="true" />
+                        </Link>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
             <Link className="painel__ver-todas" to="/admin/ocorrencias">
               Ver todas
+              <ArrowRight size={16} aria-hidden="true" />
             </Link>
           </section>
         </>

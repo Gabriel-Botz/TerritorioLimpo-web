@@ -154,14 +154,23 @@
   background-color: var(--cor-branco);
 }
 
-/* Aviso institucional sempre visível no painel (§7.5). */
+/* Aviso institucional sempre visível no painel (§7.5), com ícone (protótipo). */
 .layout-admin__nota {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.625rem;
   padding: var(--espaco-medio);
   margin-top: var(--espaco-grande);
   font-size: 0.875rem;
   color: var(--cor-texto);
   background-color: var(--cor-fundo-claro);
   border-radius: var(--raio-cartao);
+}
+
+.layout-admin__nota svg {
+  flex-shrink: 0;
+  margin-top: 0.125rem;
+  color: var(--cor-marinho);
 }
 
 /* Celular: menu em botão, empilhado */

@@ -47,6 +47,20 @@ const passos = [
   },
 ] as const
 
+/*
+ * Sete microáreas do território (genéricas, sem nomes de ACS): cor amostrada
+ * do protótipo + pontos do polígono no mapa ilustrativo.
+ */
+const microareas = [
+  { numero: 1, cor: '#3586c5', pontos: '58,42 138,18 228,32 190,86 160,132 104,92' },
+  { numero: 2, cor: '#88c68e', pontos: '228,32 282,88 226,114 160,132 190,86' },
+  { numero: 3, cor: '#d1c144', pontos: '282,88 292,152 254,212 203,177 160,132 226,114' },
+  { numero: 4, cor: '#ecb777', pontos: '254,212 178,258 165,199 160,132 203,177' },
+  { numero: 5, cor: '#eaa699', pontos: '178,258 108,246 130,186 160,132 165,199' },
+  { numero: 6, cor: '#a165c5', pontos: '108,246 52,196 32,118 92,127 160,132 130,186' },
+  { numero: 7, cor: '#8459c4', pontos: '32,118 58,42 104,92 160,132 92,127' },
+] as const
+
 /** Home pública: apresentação, cartões de como ajudar, passos e avisos. */
 export function Inicio() {
   return (
@@ -90,13 +104,48 @@ export function Inicio() {
         </ul>
       </section>
 
-      <section id="sobre" className="inicio__secao" aria-labelledby="titulo-sobre">
-        <h2 id="titulo-sobre">Sobre a {instituicao.nomeProjeto}</h2>
-        <p>
-          A {instituicao.nomeProjeto} aproxima moradores e equipe de saúde da{' '}
-          {instituicao.nomeUnidade} no cuidado com o território. Qualquer pessoa pode registrar um
-          ponto de descarte irregular. {instituicao.slogan} {instituicao.frasePrivacidade}
-        </p>
+      <section id="sobre" className="inicio__secao inicio__territorio" aria-labelledby="titulo-sobre">
+        <div className="inicio__territorio-texto">
+          <h2 id="titulo-sobre">Nosso território</h2>
+          <p>
+            A {instituicao.nomeUnidade} é formada por 7 microáreas, com características e
+            necessidades próprias. O trabalho de saúde é desenvolvido em cada microárea por agentes
+            de saúde e prevenção de riscos.
+          </p>
+          <p>
+            A {instituicao.nomeProjeto} aproxima moradores e equipe de saúde da{' '}
+            {instituicao.nomeUnidade} no cuidado com o território. Qualquer pessoa pode registrar um
+            ponto de descarte irregular. {instituicao.slogan} {instituicao.frasePrivacidade}
+          </p>
+          <LinkBotao href="#mapa-microareas">
+            Conheça as microáreas
+            <ArrowRight size={18} aria-hidden="true" />
+          </LinkBotao>
+        </div>
+        <div className="inicio__territorio-mapa" id="mapa-microareas">
+          <svg
+            role="img"
+            aria-label="Mapa ilustrativo das 7 microáreas do território"
+            viewBox="0 0 320 280"
+            className="inicio__mapa-svg"
+          >
+            {microareas.map((area) => (
+              <polygon key={area.numero} points={area.pontos} fill={area.cor} />
+            ))}
+          </svg>
+          <ul className="inicio__legenda">
+            {microareas.map((area) => (
+              <li key={area.numero}>
+                <span
+                  className="inicio__legenda-cor"
+                  style={{ backgroundColor: area.cor }}
+                  aria-hidden="true"
+                />
+                Microárea {area.numero}
+              </li>
+            ))}
+          </ul>
+        </div>
       </section>
 
       <section id="como-funciona" className="inicio__secao" aria-labelledby="titulo-como-funciona">
