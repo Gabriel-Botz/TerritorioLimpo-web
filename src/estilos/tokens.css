@@ -11,38 +11,49 @@
 
 :root {
   /* Cores institucionais */
-  --cor-marinho: #073b70;
-  --cor-marinho-escuro: #052e56;
+  --cor-marinho: #013266;
+  --cor-marinho-escuro: #042c54;
   --cor-branco: #ffffff;
-  --cor-fundo-claro: #eaf3fa;
+  --cor-fundo-claro: #ecf7fc;
+  --cor-fundo-cartao: #f4f9fd;
   --cor-azul-medio: #4c91c9;
   --cor-verde: #70b77e;
   --cor-amarelo: #f2c66d;
-  --cor-texto: #0f172a;
-  --cor-texto-suave: #475569;
-  --cor-borda: #e2e8f0;
+  --cor-texto: #0b2545;
+  --cor-texto-suave: #3d5a80;
+  --cor-borda: #e3edf6;
   --cor-borda-campo: #64748b;
   --cor-erro: #9b1c1c;
   --cor-erro-escuro: #7f1d1d;
   --cor-erro-fundo: #fdecec;
 
+  /* Cartões de indicadores do painel (tonalidades do protótipo) */
+  --cor-indicador-total-fundo: #e7f3fc;
+  --cor-indicador-total: #0369a1;
+  --cor-indicador-analise-fundo: #fdf7e4;
+  --cor-indicador-analise: #b45309;
+  --cor-indicador-andamento-fundo: #ecf8f0;
+  --cor-indicador-andamento: #15703c;
+  --cor-indicador-resolvidas-fundo: #f4ecfc;
+  --cor-indicador-resolvidas: #7e22ce;
+
   /* Emblemas de situação (fundo claro + texto escuro) */
   --cor-situacao-recebida-fundo: #edf1f6;
   --cor-situacao-recebida-texto: #334155;
-  --cor-situacao-analise-fundo: #fcf1dc;
-  --cor-situacao-analise-texto: #78350f;
-  --cor-situacao-encaminhada-fundo: #e1effb;
-  --cor-situacao-encaminhada-texto: #1d4ed8;
-  --cor-situacao-resolvida-fundo: #e3f2e7;
-  --cor-situacao-resolvida-texto: #14532d;
+  --cor-situacao-analise-fundo: #fdecc0;
+  --cor-situacao-analise-texto: #92400e;
+  --cor-situacao-encaminhada-fundo: #d3edfc;
+  --cor-situacao-encaminhada-texto: #0b5f97;
+  --cor-situacao-resolvida-fundo: #d9f7e2;
+  --cor-situacao-resolvida-texto: #15703c;
   --cor-situacao-nao-solucionada-fundo: #fdecec;
   --cor-situacao-nao-solucionada-texto: #9b1c1c;
 
   /* Emblemas de prioridade (fundo claro + texto escuro) */
-  --cor-prioridade-baixa-fundo: #e3f2e7;
-  --cor-prioridade-baixa-texto: #14532d;
-  --cor-prioridade-media-fundo: #fcf1dc;
-  --cor-prioridade-media-texto: #78350f;
+  --cor-prioridade-baixa-fundo: #d9f7e2;
+  --cor-prioridade-baixa-texto: #15703c;
+  --cor-prioridade-media-fundo: #fdecc0;
+  --cor-prioridade-media-texto: #92400e;
   --cor-prioridade-alta-fundo: #fdecec;
   --cor-prioridade-alta-texto: #9b1c1c;
 
@@ -52,8 +63,8 @@
   --entrelinha: 1.5;
 
   /* Formas e sombras */
-  --raio-cartao: 0.75rem;
-  --raio-botao: 0.5rem;
+  --raio-cartao: 1rem;
+  --raio-botao: 0.625rem;
   --sombra-cartao: 0 1px 3px rgb(15 23 42 / 0.08), 0 1px 2px rgb(15 23 42 / 0.06);
 
   /* Espaçamento */

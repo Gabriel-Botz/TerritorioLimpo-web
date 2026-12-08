@@ -74,7 +74,7 @@ export function LayoutAdmin() {
             <img src={logoProjeto} width={44} height={26} alt="" />
             <span>
               <strong>Território Limpo</strong>
-              <small>Equipe</small>
+              <small>{instituicao.nomeUnidade}</small>
             </span>
           </span>
 

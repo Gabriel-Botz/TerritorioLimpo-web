@@ -54,16 +54,26 @@
 }
 
 .registro__num {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 1.75rem;
-  height: 1.75rem;
-  flex-shrink: 0;
-  border-radius: 50%;
-  background-color: var(--cor-marinho);
-  color: var(--cor-branco);
-  font-size: 0.875rem;
+  color: var(--cor-marinho);
+  font-weight: 700;
+}
+
+.registro__num::after {
+  content: '.';
+}
+
+/* Número dos blocos em GrupoOpcoes (3, 4, 5…) — "3. Tipo de resíduo". */
+.registro__form {
+  counter-reset: bloco-numero 2;
+}
+
+.registro__form .registro__grupo {
+  counter-increment: bloco-numero;
+}
+
+.registro__form .registro__grupo legend::before {
+  content: counter(bloco-numero) '. ';
+  color: var(--cor-marinho);
   font-weight: 700;
 }
 
