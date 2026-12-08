@@ -111,33 +111,59 @@
   font-weight: 700;
 }
 
-/* Últimas ocorrências */
-.painel__ultimas {
-  display: flex;
-  flex-direction: column;
-  gap: var(--espaco-pequeno);
-  padding: 0;
+/* Últimas ocorrências em tabela (protótipo) */
+.painel__tabela-rolagem {
+  overflow-x: auto;
   margin: var(--espaco-medio) 0;
-  list-style: none;
 }
 
-.painel__ultima {
-  display: flex;
-  flex-wrap: wrap;
+.painel__tabela {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.painel__tabela caption {
+  padding-bottom: var(--espaco-pequeno);
+  font-weight: 600;
+  text-align: left;
+}
+
+.painel__tabela th,
+.painel__tabela td {
+  padding: 0.625rem 0.75rem;
+  text-align: left;
+  vertical-align: middle;
+  border-bottom: 1px solid var(--cor-borda);
+}
+
+.painel__tabela th {
+  font-size: 0.8125rem;
+  color: var(--cor-texto-suave);
+  background-color: var(--cor-fundo-claro);
+}
+
+.painel__tabela tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.painel__acao {
+  display: inline-flex;
   align-items: center;
-  gap: var(--espaco-pequeno);
-  min-height: var(--altura-botao-minima);
-  padding: 0.5rem 0.75rem;
-  background-color: var(--cor-branco);
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  color: var(--cor-marinho);
   border: 1px solid var(--cor-borda);
   border-radius: var(--raio-botao);
-  text-decoration: none;
 }
 
-.painel__ultima:hover {
+.painel__acao:hover {
   background-color: var(--cor-fundo-claro);
 }
 
 .painel__ver-todas {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
   font-weight: 600;
 }

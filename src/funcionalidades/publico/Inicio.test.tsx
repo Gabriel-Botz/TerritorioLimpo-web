@@ -52,7 +52,7 @@ describe('Início', () => {
       expect(screen.getByRole('heading', { level: 2, name: titulo })).toBeInTheDocument()
     }
     expect(screen.getByRole('heading', { level: 2, name: 'Como funciona?' })).toBeInTheDocument()
-    expect(screen.getAllByRole('listitem')).toHaveLength(7) // 4 cartões + 3 passos
+    expect(screen.getAllByRole('listitem')).toHaveLength(14) // 4 cartões + 3 passos + 7 microáreas
   })
 
   it('exibe os dois avisos institucionais', () => {

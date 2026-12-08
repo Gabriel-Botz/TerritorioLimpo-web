@@ -1,5 +1,5 @@
 import { Link } from 'react-router'
-import { MapPin } from 'lucide-react'
+import { MapPin, MountainSnow } from 'lucide-react'
 import logoUnifase from '../assets/logo-unifase.png'
 import { instituicao } from '../util/instituicao'
 import './RodapeSite.css'
@@ -20,9 +20,14 @@ export function RodapeSite() {
           </div>
         </div>
         <p className="rodape__slogan">{instituicao.slogan}</p>
-        <Link to="/admin/login" className="rodape__painel">
-          Painel da equipe
-        </Link>
+        <div className="rodape__painel-bloco">
+          <Link to="/admin/login" className="rodape__painel">
+            Painel da equipe
+          </Link>
+          <span className="rodape__icone" aria-hidden="true">
+            <MountainSnow size={20} />
+          </span>
+        </div>
       </div>
       <div className="rodape__realizacao">
         <div className="rodape__realizacao-conteudo folha">

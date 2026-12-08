@@ -75,6 +75,73 @@
   color: var(--cor-texto-suave);
 }
 
+/* --- Nosso território: texto + mapa e legenda (protótipo) --- */
+
+.inicio__territorio {
+  gap: var(--espaco-medio);
+}
+
+.inicio__territorio-texto {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.inicio__territorio-texto p {
+  max-width: 34rem;
+  color: var(--cor-texto-suave);
+}
+
+/* CTA em pílula navy, como no protótipo. */
+.inicio__territorio-texto .botao {
+  border-radius: 999px;
+  padding-inline: 1.5rem;
+}
+
+.inicio__territorio-mapa {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-medio);
+}
+
+.inicio__mapa-svg {
+  width: 100%;
+  max-width: 22rem;
+  height: auto;
+}
+
+.inicio__mapa-svg polygon {
+  stroke: var(--cor-branco);
+  stroke-width: 3;
+  stroke-linejoin: round;
+}
+
+.inicio__legenda {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+  gap: 0.5rem 1rem;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.inicio__legenda li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+  color: var(--cor-texto);
+}
+
+.inicio__legenda-cor {
+  flex-shrink: 0;
+  width: 0.875rem;
+  height: 0.875rem;
+  border: 1px solid rgb(0 0 0 / 0.1);
+  border-radius: 0.25rem;
+}
+
 /* --- Quatro cartões --- */
 
 .inicio__cartoes {
@@ -186,6 +253,13 @@
 @media (min-width: 48rem) {
   .inicio__destaque {
     grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+  }
+
+  .inicio__territorio {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
     gap: 2rem;
   }
 

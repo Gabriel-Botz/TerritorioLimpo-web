@@ -51,6 +51,12 @@
   text-underline-offset: 0.2em;
 }
 
+.rodape__painel-bloco {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
 .rodape__realizacao {
   color: var(--cor-marinho);
   background-color: var(--cor-fundo-claro);
